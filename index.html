@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhok Wuon — Learn Dholuo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lake:#9e4d52;        /* dusty rose-red (hero/structural) */
+    --lake-2:#b66a63;       /* warm clay-rose */
+    --sky:#e8b4a0;          /* soft peach (accents on dark) */
+    --clay:#c5544a;         /* warm coral-red (primary accent) */
+    --clay-soft:#f0a98f;    /* pale apricot */
+    --millet:#fbf2ec;       /* warm blush cream (page) */
+    --millet-2:#f1ddd2;     /* dusty peach (borders) */
+    --ink:#4a2e2e;          /* warm plum-brown (text) */
+    --ink-soft:#9a6f66;     /* muted rose-taupe (secondary text) */
+    --white:#fffaf6;        /* warm white (cards) */
+    --shadow:0 18px 40px -22px rgba(120,60,60,.40);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Outfit',system-ui,sans-serif;
+    background:var(--millet);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+
+  /* ── Header / hero ── */
+  header{
+    background:
+      radial-gradient(120% 90% at 80% -10%, rgba(240,169,143,.40), transparent 60%),
+      linear-gradient(160deg,var(--lake) 0%,var(--lake-2) 100%);
+    color:var(--white);
+    padding:54px 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  header .wrap{position:relative;z-index:2}
+  .kicker{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--sky);font-weight:500}
+  h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.7rem,7vw,4.6rem);line-height:.98;margin:.18em 0 .12em;letter-spacing:-.01em}
+  .h1-luo{color:var(--clay-soft);font-style:italic;font-weight:400}
+  .lede{max-width:46ch;font-size:1.06rem;color:#dceaef;font-weight:300}
+  .lede b{color:var(--white);font-weight:500}
+  /* ripple signature */
+  .ripples{position:absolute;left:0;bottom:-2px;width:100%;height:80px;z-index:1;opacity:.5}
+  .stats{display:flex;gap:30px;margin-top:30px;padding-bottom:46px}
+  .stat .n{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:600;color:var(--clay-soft)}
+  .stat .l{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+
+  /* ── Nav tabs ── */
+  nav{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--millet-2);box-shadow:0 4px 18px -14px rgba(120,60,60,.4)}
+  nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+  .tab{flex:0 0 auto;border:none;background:none;font-family:'Outfit';font-size:.95rem;font-weight:500;color:var(--ink-soft);padding:9px 16px;border-radius:999px;cursor:pointer;transition:.18s}
+  .tab:hover{color:var(--lake)}
+  .tab.active{background:var(--lake);color:var(--white)}
+
+  main{padding:38px 0 90px;min-height:60vh}
+  .view{display:none;animation:fade .35s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ── Section heads ── */
+  .sec-head{margin-bottom:22px}
+  .sec-head h2{font-family:'Fraunces',serif;font-weight:600;font-size:2rem;letter-spacing:-.01em}
+  .sec-head .lu{color:var(--clay);font-style:italic;font-weight:400;font-family:'Fraunces',serif}
+  .sec-head p{color:var(--ink-soft);max-width:60ch;margin-top:6px;font-weight:300}
+
+  /* ── Search ── */
+  .searchbar{display:flex;gap:10px;align-items:center;margin-bottom:26px}
+  .searchbar input{flex:1;font-family:'Outfit';font-size:1rem;padding:13px 18px;border:1.5px solid var(--millet-2);border-radius:14px;background:var(--white);color:var(--ink)}
+  .searchbar input:focus{outline:none;border-color:var(--sky)}
+
+  /* ── Category grid ── */
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .cat-card{background:var(--white);border:1px solid var(--millet-2);border-radius:18px;padding:22px;cursor:pointer;transition:.2s;box-shadow:var(--shadow)}
+  .cat-card:hover{transform:translateY(-3px);border-color:var(--sky)}
+  .cat-card h3{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600}
+  .cat-card .lu{color:var(--clay);font-style:italic;font-family:'Fraunces',serif;font-size:.98rem}
+  .cat-card .ct{margin-top:12px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+
+  /* ── Word list ── */
+  .back{background:none;border:none;color:var(--clay);font-family:'Outfit';font-weight:500;cursor:pointer;font-size:.92rem;margin-bottom:14px;padding:0}
+  .entry{background:var(--white);border:1px solid var(--millet-2);border-radius:14px;padding:15px 18px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+  .entry .lu{font-family:'Fraunces',serif;font-size:1.22rem;font-weight:600;color:var(--lake)}
+  .entry .en{color:var(--ink);font-weight:400}
+  .entry .nt{flex-basis:100%;font-size:.86rem;color:var(--ink-soft);font-weight:300;font-style:italic}
+  .empty{color:var(--ink-soft);padding:30px 0;text-align:center;font-style:italic}
+  .aud{margin-left:auto;background:var(--millet);border:1px solid var(--millet-2);border-radius:999px;width:32px;height:32px;cursor:pointer;font-size:.95rem;color:var(--ink-soft);flex:0 0 auto;transition:.15s;opacity:.45}
+  .aud.ready{color:var(--lake);opacity:1;background:var(--sky);border-color:var(--sky)}
+  .aud.ready:hover{background:var(--lake);color:var(--white)}
+
+  /* ── Recording script ── */
+  .rec-intro{background:var(--white);border:1px solid var(--millet-2);border-radius:16px;padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow)}
+  .rec-intro p{font-weight:300;color:var(--ink);line-height:1.6;margin-bottom:10px}
+  .rec-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}
+  .rec-group{margin-bottom:26px}
+  .rec-group h3{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:600;color:var(--lake)}
+  .rec-group .why{font-weight:300;color:var(--ink-soft);font-style:italic;margin:4px 0 14px;max-width:65ch}
+  .rec-core h3{color:var(--clay)}
+  .rec-row{display:flex;align-items:baseline;gap:14px;padding:11px 0;border-top:1px dashed var(--millet-2)}
+  .rec-num{font-family:'Fraunces',serif;font-weight:600;color:var(--clay);min-width:42px;font-variant-numeric:tabular-nums}
+  .rec-luo{font-family:'Fraunces',serif;font-size:1.18rem;font-weight:600;color:var(--lake);min-width:140px}
+  .rec-say{color:var(--ink-soft);font-weight:300;font-size:.92rem}
+  .rec-band{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;background:var(--clay);color:#fff;padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+
+  /* ── Flashcards ── */
+  .fc-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+  .pill{font-family:'Outfit';font-weight:500;font-size:.88rem;padding:8px 15px;border-radius:999px;border:1.5px solid var(--millet-2);background:var(--white);color:var(--ink-soft);cursor:pointer}
+  .pill.on{background:var(--clay);border-color:var(--clay);color:var(--white)}
+  .card{
+    background:linear-gradient(155deg,var(--lake),var(--lake-2));
+    color:var(--white);border-radius:24px;padding:54px 30px;text-align:center;
+    min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    cursor:pointer;box-shadow:var(--shadow);user-select:none;position:relative;
+  }
+  .card .face-label{position:absolute;top:18px;left:0;width:100%;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sky)}
+  .card .big{font-family:'Fraunces',serif;font-size:clamp(1.9rem,6vw,3rem);font-weight:600;line-height:1.1}
+  .card .sub{margin-top:14px;color:#cfe6ed;font-weight:300;max-width:40ch}
+  .card .tap{position:absolute;bottom:16px;width:100%;left:0;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+  .fc-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+  .btn{font-family:'Outfit';font-weight:500;background:var(--lake);color:var(--white);border:none;border-radius:12px;padding:11px 22px;cursor:pointer;font-size:.95rem;transition:.15s}
+  .btn:hover{background:var(--clay)}
+  .btn.ghost{background:var(--white);color:var(--lake);border:1.5px solid var(--millet-2)}
+  .counter{font-family:'Fraunces',serif;color:var(--ink-soft);font-weight:500}
+
+  /* ── Sentences / grammar ── */
+  .gram-card{background:var(--white);border:1px solid var(--millet-2);border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .gram-card h3{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;color:var(--lake);margin-bottom:6px}
+  .gram-card .gbody{color:var(--ink);font-weight:300;line-height:1.65;margin-bottom:14px}
+  .gex{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:8px 0;border-top:1px dashed var(--millet-2)}
+  .gex .gl{font-family:'Fraunces',serif;font-weight:600;color:var(--clay);font-size:1.08rem}
+  .gex .ge{color:var(--ink)}
+  .gex .gn{flex-basis:100%;font-size:.82rem;color:var(--ink-soft);font-style:italic}
+
+  /* ── Builder ── */
+  .builder{background:linear-gradient(155deg,var(--lake),var(--lake-2));border-radius:22px;padding:28px 24px;margin-top:26px;color:var(--white);box-shadow:var(--shadow)}
+  .builder-title{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600}
+  .builder-title .lu{color:var(--clay-soft);font-style:italic;font-weight:400}
+  .builder-sub{color:#cfe6ed;font-weight:300;margin:6px 0 18px;max-width:60ch}
+  .builder-cols{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .bcol{flex:1;min-width:120px}
+  .bcol-h{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);margin-bottom:8px}
+  .bplus{align-self:center;font-family:'Fraunces',serif;font-size:1.4rem;color:var(--clay-soft);padding-top:18px}
+  .bopt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:var(--white);font-family:'Outfit';font-size:.95rem;padding:9px 13px;border-radius:10px;margin-bottom:7px;cursor:pointer;transition:.15s}
+  .bopt:hover{background:rgba(255,255,255,.18)}
+  .bopt.sel{background:var(--clay);border-color:var(--clay);font-weight:500}
+  .builder-out{margin-top:22px;text-align:center;background:rgba(0,0,0,.18);border-radius:16px;padding:22px}
+  .bo-luo{font-family:'Fraunces',serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:600;color:var(--clay-soft)}
+  .bo-en{color:#cfe6ed;font-weight:300;margin-top:4px}
+  .bo-break{margin-top:10px;font-size:.84rem;color:var(--sky);font-family:'Outfit'}
+  .builder-note{font-size:.82rem;color:#9fc4d1;font-style:italic;margin-top:14px;font-weight:300}
+
+  /* ── Word of the day ── */
+  .wotd{background:var(--white);border:1px solid var(--millet-2);border-left:4px solid var(--clay);border-radius:0 16px 16px 0;padding:20px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+  .wotd .wlabel{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);font-weight:500}
+  .wotd .wluo{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:600;color:var(--lake);margin-top:4px}
+  .wotd .wen{color:var(--ink);margin-top:2px}
+  .wotd .wnote{font-size:.84rem;color:var(--ink-soft);font-style:italic;margin-top:6px}
+
+  /* ── Trial ── */
+  .trial-card{background:var(--white);border:1px solid var(--millet-2);border-radius:20px;padding:30px 26px;box-shadow:var(--shadow)}
+  .trial-q{font-family:'Fraunces',serif;font-size:clamp(1.4rem,4vw,1.9rem);font-weight:500;color:var(--lake);text-align:center;line-height:1.4;margin-bottom:6px}
+  .trial-en{text-align:center;color:var(--ink-soft);font-weight:300}
+  .trial-opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 6px}
+  .topt{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;background:var(--millet);border:1.5px solid var(--millet-2);color:var(--lake);padding:10px 20px;border-radius:12px;cursor:pointer;transition:.15s}
+  .topt:hover{border-color:var(--sky)}
+  .topt.right{background:#7d9b6a;border-color:#7d9b6a;color:#fff}
+  .topt.wrong{background:#c5544a;border-color:#c5544a;color:#fff}
+  .topt:disabled{cursor:default}
+  .trial-feedback{text-align:center;min-height:24px;font-weight:500;margin-top:8px}
+  .trial-feedback.ok{color:#7d9b6a}
+  .trial-feedback.no{color:#c5544a}
+  .trial-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+
+  /* ── Culture ── */
+  .culture-note{background:var(--white);border:1px solid var(--millet-2);border-left:4px solid var(--clay);border-radius:0 16px 16px 0;padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .culture-note h3{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:600;color:var(--lake);margin-bottom:8px}
+  .culture-note p{color:var(--ink);font-weight:300;line-height:1.7}
+  .culture-note em{color:var(--clay);font-style:italic;font-weight:400}
+
+  footer{background:var(--lake);color:#cfe6ed;padding:30px 0;font-size:.86rem;font-weight:300}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  footer b{color:var(--white);font-weight:500}
+
+  @media(max-width:560px){
+    .stats{gap:20px}
+    .card{padding:42px 20px}
+  }
+
+  /* ── Print: only the recording script, clean for PDF ── */
+  @media print{
+    body{background:#fff;color:#000}
+    header,nav,footer,.rec-actions{display:none!important}
+    main{padding:0}
+    .view{display:none!important}
+    #recording.print-on{display:block!important}
+    .rec-intro{box-shadow:none;border:none;padding:0;margin-bottom:18px}
+    .rec-group{break-inside:avoid;page-break-inside:avoid}
+    .rec-group h3,.rec-core h3{color:#000}
+    .rec-num,.rec-luo{color:#000}
+    .rec-band{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .rec-row{border-top:1px solid #ddd}
+    .sec-head h2{color:#000}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Dholuo &middot; Dhok Joluo</div>
+    <h1>Dhok Wuon<br><span class="h1-luo">our mother tongue</span></h1>
+    <p class="lede">A growing home for the language of the <b>Joluo</b> — words, phrases, the stories behind them, and a place to practise out loud. Built for us to learn together.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <svg class="ripples" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 Q150,10 300,40 T600,40 T900,40 T1200,40" fill="none" stroke="#f0a98f" stroke-width="2"/>
+    <path d="M0,55 Q150,28 300,55 T600,55 T900,55 T1200,55" fill="none" stroke="#f0a98f" stroke-width="1.5" opacity=".6"/>
+    <path d="M0,68 Q150,46 300,68 T600,68 T900,68 T1200,68" fill="none" stroke="#f0a98f" stroke-width="1" opacity=".4"/>
+  </svg>
+</header>
+
+<nav>
+  <div class="wrap">
+    <button class="tab active" data-view="browse">Browse</button>
+    <button class="tab" data-view="flash">Flashcards</button>
+    <button class="tab" data-view="sentences">Sentences</button>
+    <button class="tab" data-view="trial">Daily Trial</button>
+    <button class="tab" data-view="recording">Recording</button>
+    <button class="tab" data-view="culture">History &amp; Culture</button>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <!-- BROWSE -->
+    <section class="view active" id="browse">
+      <div class="searchbar">
+        <input id="search" type="search" placeholder="Search any word or meaning — e.g. 'water', 'pi', 'good morning'…" autocomplete="off">
+      </div>
+      <div id="browse-body"></div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section class="view" id="flash">
+      <div class="sec-head">
+        <h2>Flashcards <span class="lu">— tem ng'eyo</span></h2>
+        <p>Tap a card to flip it. Pick a set, choose which side shows first, then test yourself.</p>
+      </div>
+      <div class="fc-controls" id="fc-sets"></div>
+      <div class="fc-controls">
+        <span style="font-size:.82rem;color:var(--ink-soft);letter-spacing:.06em">SHOW FIRST:</span>
+        <button class="pill on" id="dir-luo">Dholuo</button>
+        <button class="pill" id="dir-en">English</button>
+        <button class="pill" id="shuffle">↻ Shuffle</button>
+      </div>
+      <div class="card" id="card">
+        <div class="face-label" id="face-label">Dholuo</div>
+        <div class="big" id="card-front">—</div>
+        <div class="sub" id="card-sub"></div>
+        <div class="tap">tap to flip</div>
+      </div>
+      <div class="fc-nav">
+        <button class="btn ghost" id="prev">← Back</button>
+        <span class="counter" id="counter">1 / 1</span>
+        <button class="btn" id="next">Next →</button>
+      </div>
+    </section>
+
+    <!-- SENTENCES -->
+    <section class="view" id="sentences">
+      <div class="sec-head">
+        <h2>How sentences work <span class="lu">— gero weche</span></h2>
+        <p>Dholuo doesn't line up separate words the way English does — it folds the doer and the receiver right onto the verb. Read the lessons, then try the builder.</p>
+      </div>
+      <div id="grammar-body"></div>
+
+      <div class="builder">
+        <h3 class="builder-title">Build a sentence <span class="lu">— tem gero</span></h3>
+        <p class="builder-sub" id="builder-intro"></p>
+        <div class="builder-cols">
+          <div class="bcol"><div class="bcol-h">Who</div><div id="b-subjects"></div></div>
+          <div class="bplus">+</div>
+          <div class="bcol"><div class="bcol-h">Does what</div><div id="b-verbs"></div></div>
+          <div class="bplus">+</div>
+          <div class="bcol"><div class="bcol-h">To whom</div><div id="b-objects"></div></div>
+        </div>
+        <div class="builder-out">
+          <div class="bo-luo" id="bo-luo">—</div>
+          <div class="bo-en" id="bo-en">Pick one from each column</div>
+          <div class="bo-break" id="bo-break"></div>
+        </div>
+        <p class="builder-note" id="builder-note"></p>
+      </div>
+    </section>
+
+    <!-- DAILY TRIAL -->
+    <section class="view" id="trial">
+      <div class="sec-head">
+        <h2>Daily trial <span class="lu">— tem mar odiechieng'</span></h2>
+        <p>One word a day, and one sentence to complete. Fill the gap with the word that makes it whole.</p>
+      </div>
+
+      <div class="wotd" id="wotd"></div>
+
+      <div class="trial-card">
+        <div class="trial-q" id="trial-sentence">—</div>
+        <div class="trial-opts" id="trial-opts"></div>
+        <div class="trial-feedback" id="trial-feedback"></div>
+        <div class="trial-nav">
+          <button class="btn ghost" id="trial-hint">Hint</button>
+          <span class="counter" id="trial-counter"></span>
+          <button class="btn" id="trial-next">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECORDING -->
+    <section class="view" id="recording">
+      <div class="sec-head">
+        <h2>Recording script <span class="lu">— ndiko dwol</span></h2>
+        <p>A script to hand to a fluent speaker. The priority list at the top teaches the <em>sound system</em> — record just these and the whole repository becomes learnable by ear. The full word list follows for when there's time.</p>
+      </div>
+
+      <div class="rec-intro">
+        <p><strong>How to use this:</strong> Tap “Print / Save as PDF”, hand it to your auntie, and ask her to read each line aloud — slowly, the way she'd really say it. Record on any phone. Name each clip with the small grey code shown beside the word (e.g. <em>greetings-0</em>) so they slot into the app later.</p>
+        <p>Start with the <strong>Priority</strong> section — those 24 recordings do most of the work. The rest can come whenever.</p>
+      </div>
+
+      <div class="rec-actions">
+        <button class="btn" id="rec-print">Print / Save as PDF</button>
+      </div>
+
+      <div id="recording-body"></div>
+    </section>
+
+    <!-- CULTURE -->
+    <section class="view" id="culture">
+      <div class="sec-head">
+        <h2>History &amp; culture <span class="lu">— sigana</span></h2>
+        <p>The language makes more sense when you know the world it came from.</p>
+      </div>
+      <div id="culture-body"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built for <b>family</b> &middot; a shared place to learn Dholuo</span>
+    <span>Vocabulary adapted from <b>Dholuo Grammar for Beginners</b> (P. O. Onyoyo)</span>
+  </div>
+</footer>
+
+<script>
+// Dholuo learning database — sourced from "Dholuo Grammar for Beginners" (Peter Onyango Onyoyo, 2014)
+// Plus standard reference orthography. Structured for browsing, flashcards, and speech practice.
+// Apostrophe ' after g denotes the velar nasal ng' (as in "sing").
+
+const DATA = {
+  meta: {
+    title: "Dhok Wuon — Learn Dholuo",
+    subtitle: "A living repository of our language",
+    note: "Dholuo is a Western Nilotic language spoken by the Luo (Joluo) around Lake Victoria (Nam Lolwe). The people are Luo or Joluo; the language is Dholuo."
+  },
+
+  // ── CATEGORIES ──────────────────────────────────────────────
+  categories: [
+    {
+      id: "greetings",
+      name: "Greetings",
+      luo: "Mosruok",
+      blurb: "Luo greetings change with the time of day. (-uru) added to a greeting addresses more than one person. Ahinya means 'very' and intensifies the reply.",
+      entries: [
+        { luo: "Oyawore", en: "Good morning (to one person)", note: "Used only in the morning as the sun rises." },
+        { luo: "Oyaworeuru", en: "Good morning (to many)", note: "" },
+        { luo: "Oyawore ahinya", en: "Good morning (reply)", note: "Literally 'very good morning'." },
+        { luo: "Misawa", en: "Midday / general greeting, also 'Hello'", note: "" },
+        { luo: "Misawauru", en: "Hello (to many)", note: "" },
+        { luo: "Misawa ahinya", en: "Hello (reply)", note: "" },
+        { luo: "Oyimore", en: "Good evening", note: "Reply: Oyimore ahinya." },
+        { luo: "Oyimoreuru", en: "Good evening (to many)", note: "" },
+        { luo: "Ber", en: "Hi", note: "Reply: Ber ahinya." },
+        { luo: "Oriti", en: "Goodbye", note: "From rito, 'to protect' — 'May He protect you.'" },
+        { luo: "Goyo oriti", en: "To say goodbye", note: "" },
+        { luo: "Oriti idhi maber", en: "Goodbye, go well / safe journey", note: "" },
+        { luo: "Oriti inind maber", en: "Goodbye, sleep well", note: "" },
+        { luo: "Oriti idong' maber", en: "Goodbye, stay well", note: "" },
+        { luo: "Idhi nadi?", en: "How are you?", note: "" },
+        { luo: "Adhi maber", en: "I am well", note: "" },
+        { luo: "Adhi maber, to in?", en: "I am well, and you?", note: "" },
+        { luo: "An bende adhi maber", en: "I am also fine", note: "" },
+        { luo: "Ere wach?", en: "Any news?", note: "" },
+        { luo: "Wach onge", en: "There is no news", note: "" },
+        { luo: "Erokamano", en: "Thank you", note: "Erokamano ahinya = thank you very much." },
+        { luo: "Kiyie", en: "Please / if you are willing", note: "Kiyie gamna pi — please get me some water." }
+      ]
+    },
+    {
+      id: "people",
+      name: "People & Titles",
+      luo: "Kaka iluongo ji",
+      blurb: "How the Luo address one another. Note: men's names begin with O-, women's names with A-.",
+      entries: [
+        { luo: "Ji", en: "people", note: "" },
+        { luo: "Dhano", en: "a human being", note: "" },
+        { luo: "Ng'ato", en: "a person", note: "" },
+        { luo: "Dhako", en: "woman", note: "Plural: Mon." },
+        { luo: "Dichuo", en: "man / husband", note: "Plural: Chuo." },
+        { luo: "Wuoyi", en: "boy", note: "" },
+        { luo: "Nyako", en: "girl / young lady", note: "Nyako ber! — Hello, lady!" },
+        { luo: "Nyathi", en: "child", note: "Plural: Nyithindo." },
+        { luo: "Ruoth", en: "chief / lord / king", note: "Ruoth Yesu — Lord Jesus." },
+        { luo: "Jaduong'", en: "elder / leader", note: "Plural: Jodongo." },
+        { luo: "Jatelo", en: "a leader", note: "" },
+        { luo: "Migosi", en: "Mister / Sir", note: "Migosi Paul — Mr Paul." },
+        { luo: "Mikayi", en: "first wife", note: "" },
+        { luo: "Nyachira", en: "second wife", note: "" },
+        { luo: "Nyadendi", en: "Miss", note: "" },
+        { luo: "Ker", en: "President / head of state", note: "Jatelo mar piny." },
+        { luo: "Japuonj", en: "a teacher", note: "" },
+        { luo: "Jakom", en: "chairperson", note: "" },
+        { luo: "Omera", en: "my friend / brother (informal)", note: "Used between people of the same sex; can also be a warning: Omera bed ka itang'! — be careful!" },
+        { luo: "Joot", en: "family", note: "" }
+      ]
+    },
+    {
+      id: "numbers",
+      name: "Numbers",
+      luo: "Kweno",
+      blurb: "Counting in Dholuo. Teens are formed with apar ga- (ten and...); tens with piero.",
+      entries: [
+        { luo: "Achiel", en: "1", note: "" },
+        { luo: "Ariyo", en: "2", note: "" },
+        { luo: "Adek", en: "3", note: "" },
+        { luo: "Ang'wen", en: "4", note: "" },
+        { luo: "Abich", en: "5", note: "" },
+        { luo: "Auchiel", en: "6", note: "" },
+        { luo: "Abiriyo", en: "7", note: "" },
+        { luo: "Aboro", en: "8", note: "" },
+        { luo: "Ochiko", en: "9", note: "Also ongachiel." },
+        { luo: "Apar", en: "10", note: "" },
+        { luo: "Apar gachiel", en: "11", note: "" },
+        { luo: "Apar gariyo", en: "12", note: "" },
+        { luo: "Apar gadek", en: "13", note: "" },
+        { luo: "Apar gang'wen", en: "14", note: "" },
+        { luo: "Apar gabich", en: "15", note: "" },
+        { luo: "Apar gauchiel", en: "16", note: "" },
+        { luo: "Apar gabiriyo", en: "17", note: "" },
+        { luo: "Apar gaboro", en: "18", note: "" },
+        { luo: "Apar gochiko", en: "19", note: "" },
+        { luo: "Piero ariyo", en: "20", note: "" },
+        { luo: "Piero adek", en: "30", note: "" },
+        { luo: "Piero ang'wen", en: "40", note: "" },
+        { luo: "Piero abich", en: "50", note: "" },
+        { luo: "Piero auchiel", en: "60", note: "" },
+        { luo: "Piero abiriyo", en: "70", note: "" },
+        { luo: "Piero aboro", en: "80", note: "" },
+        { luo: "Piero ochiko", en: "90", note: "" },
+        { luo: "Piero apar achiel", en: "100", note: "" },
+        { luo: "Gana achiel", en: "1,000", note: "Also alufu achiel (from Swahili)." },
+        { luo: "Mokuongo", en: "first", note: "Ordinal." },
+        { luo: "Mar ariyo", en: "second", note: "Ordinals from 2 on: mar + number." },
+        { luo: "Mar adek", en: "third", note: "" }
+      ]
+    },
+    {
+      id: "time",
+      name: "Time & Days",
+      luo: "Ndalo gi Sache",
+      blurb: "Days of the week are mostly numbered from the start of the work week. Time-of-day words anchor much of Luo naming and greeting.",
+      entries: [
+        { luo: "Wuok tich", en: "Monday", note: "Literally 'start of work'." },
+        { luo: "Tich ariyo", en: "Tuesday", note: "'Second work[day]'." },
+        { luo: "Tich adek", en: "Wednesday", note: "" },
+        { luo: "Tich ang'wen", en: "Thursday", note: "" },
+        { luo: "Tich abich", en: "Friday", note: "" },
+        { luo: "Chieng' Ngeso", en: "Saturday", note: "Also Sabato." },
+        { luo: "Chieng' Odira", en: "Sunday", note: "Also Chieng' Juma." },
+        { luo: "Sani", en: "now", note: "" },
+        { luo: "Kawuono", en: "today", note: "" },
+        { luo: "Kiny", en: "tomorrow", note: "" },
+        { luo: "Nyoro", en: "yesterday", note: "" },
+        { luo: "Nyocha", en: "the day before yesterday", note: "" },
+        { luo: "Okinyi", en: "morning", note: "" },
+        { luo: "Odiechieng'", en: "daytime / midday", note: "" },
+        { luo: "Odhiambo", en: "evening", note: "" },
+        { luo: "Otieno", en: "night", note: "" },
+        { luo: "Oduor", en: "midnight", note: "Dier oduor — the middle of the night." },
+        { luo: "Thuolo", en: "time", note: "Also saa (from Swahili)." },
+        { luo: "En saa adi?", en: "What time is it?", note: "" },
+        { luo: "Kawuono en tich adi?", en: "What day is today?", note: "" }
+      ]
+    },
+    {
+      id: "everyday",
+      name: "Everyday Words",
+      luo: "Weche mapile",
+      blurb: "Core nouns of home, land, food and weather — the vocabulary of daily Luo life around the lake.",
+      entries: [
+        { luo: "Dala", en: "home / homestead", note: "Also pacho. Plural: Mier." },
+        { luo: "Ot", en: "house / hut", note: "Plural: Udi." },
+        { luo: "Dhoot", en: "door / entrance", note: "" },
+        { luo: "Pi", en: "water", note: "" },
+        { luo: "Nam", en: "lake", note: "Nam Lolwe — Lake Victoria." },
+        { luo: "Rech", en: "fish", note: "Same form singular and plural." },
+        { luo: "Chiemo", en: "food", note: "" },
+        { luo: "Kuon", en: "ugali / stiff porridge", note: "Plural: Kuonde." },
+        { luo: "Cham", en: "grain / cereal", note: "Also the imperative 'eat'." },
+        { luo: "Bando", en: "maize", note: "Also oduma." },
+        { luo: "Alot", en: "vegetables", note: "" },
+        { luo: "Rabolo", en: "banana", note: "" },
+        { luo: "Dhiang'", en: "cow", note: "Plural: Dhok." },
+        { luo: "Diel", en: "goat", note: "" },
+        { luo: "Rombo", en: "sheep", note: "Plural: Rombe." },
+        { luo: "Le", en: "animal", note: "Same form in plural." },
+        { luo: "Winyo", en: "bird", note: "Plural: Winje." },
+        { luo: "Koth", en: "rain", note: "" },
+        { luo: "Chieng'", en: "sun / day", note: "" },
+        { luo: "Koyo", en: "cold", note: "" },
+        { luo: "Kech", en: "hunger / famine", note: "" },
+        { luo: "Lowo", en: "land / soil", note: "" },
+        { luo: "Yoo", en: "road / way", note: "" },
+        { luo: "Chiro", en: "market", note: "" },
+        { luo: "Buk", en: "book", note: "Borrowed from English." },
+        { luo: "Skul", en: "school", note: "Borrowed from English." }
+      ]
+    },
+    {
+      id: "verbs",
+      name: "Verbs & Tenses",
+      luo: "Tije gi Kinde",
+      blurb: "Dholuo infinitives usually end in -o or -yo. Subject pronouns attach to the verb; OK before a verb makes it negative; BIRO marks the future.",
+      entries: [
+        { luo: "Hero", en: "to love", note: "Ahero — I love." },
+        { luo: "Nyuomo", en: "to marry", note: "" },
+        { luo: "Dhi", en: "to go", note: "Adhi — I go / I am going." },
+        { luo: "Biro", en: "to come; also the future marker", note: "Abiro biro — I will come." },
+        { luo: "Chiemo", en: "to eat", note: "" },
+        { luo: "Modho", en: "to drink", note: "" },
+        { luo: "Tedo", en: "to cook", note: "" },
+        { luo: "Nindo", en: "to sleep", note: "" },
+        { luo: "Wuoyo", en: "to talk / speak", note: "" },
+        { luo: "Somo", en: "to read / study", note: "Borrowed from Swahili kusoma." },
+        { luo: "Ng'eyo", en: "to know", note: "Ang'eye — I know him/her." },
+        { luo: "Neno", en: "to see", note: "" },
+        { luo: "Winjo", en: "to hear / understand", note: "" },
+        { luo: "Kwayo", en: "to graze", note: "Used as the tense model verb in the source." },
+        { luo: "Bedo", en: "to be / to sit / to stay", note: "" },
+        { luo: "An", en: "I (subject pronoun)", note: "" },
+        { luo: "In", en: "you (singular)", note: "" },
+        { luo: "En", en: "he / she / it", note: "" },
+        { luo: "Wan", en: "we", note: "" },
+        { luo: "Un", en: "you (plural)", note: "" },
+        { luo: "Gin", en: "they", note: "" },
+        { luo: "Ok", en: "not (negative particle)", note: "Placed before the verb: Ok adhi — I am not going." }
+      ]
+    },
+    {
+      id: "phrases",
+      name: "Useful Phrases",
+      luo: "Weche mikonyo",
+      blurb: "Phrases pulled from the conversations (twak) in the source — the kind of exchange you'd actually have.",
+      entries: [
+        { luo: "To idhi kanye?", en: "Where are you going?", note: "" },
+        { luo: "Adhi e nam", en: "I am going to the lake", note: "" },
+        { luo: "To ia kanye?", en: "Where do you come from?", note: "" },
+        { luo: "Aa Kamagambo", en: "I am from Kamagambo", note: "" },
+        { luo: "Kiyie to nyisae yoo madhi e chiro", en: "Please show me the way to the market", note: "" },
+        { luo: "Bende ing'eye?", en: "Do you know him/her?", note: "" },
+        { luo: "Ooyo, ok ang'eye", en: "No, I don't know him/her", note: "" },
+        { luo: "Bende isewinjo gima otimore?", en: "Have you heard what has happened?", note: "" },
+        { luo: "Nengone en adi?", en: "How much does it cost?", note: "Nengo = price." },
+        { luo: "Rabolo en pesa adi?", en: "How much does the banana cost?", note: "" },
+        { luo: "Ee / Kamano", en: "Yes", note: "" },
+        { luo: "Ooyo", en: "No", note: "Also Daa, more emphatic." },
+        { luo: "Maber", en: "good / beautiful / well", note: "From the root ma-." },
+        { luo: "Maduong'", en: "big", note: "Got maduong' — a big hill." },
+        { luo: "Matin", en: "small / few", note: "Nyathi matin — a small child." },
+        { luo: "Mang'eny", en: "many", note: "Ji mang'eny — many people." },
+        { luo: "Mabor", en: "tall / far", note: "Ng'at mabor — a tall person." },
+        { luo: "Mamit", en: "sweet / tasty", note: "Chiemo mamit — tasty food." }
+      ]
+    },
+    {
+      id: "conversation",
+      name: "Conversation",
+      luo: "Wuoyo mapile",
+      blurb: "Everyday questions and answers — the back-and-forth of real talk. Some spellings here follow the more colloquial South Nyanza style; notes flag where they differ from the formal book spelling.",
+      entries: [
+        { luo: "Nyingi ng'a?", en: "What is your name?", note: "Reply: Nyinga … — My name is …" },
+        { luo: "Nyinga …", en: "My name is …", note: "" },
+        { luo: "Itimo ang'o?", en: "What are you doing?", note: "" },
+        { luo: "Onge kata, mana tedo", en: "Nothing much, just cooking", note: "" },
+        { luo: "Iwinjo nade?", en: "How are you feeling?", note: "" },
+        { luo: "Maber matin", en: "A bit better", note: "Lit. 'good a little'." },
+        { luo: "Isebedo nade?", en: "How have you been?", note: "Reply: Asebedo maber — I've been well." },
+        { luo: "Idhi biro saa adi?", en: "When are you coming?", note: "" },
+        { luo: "E kor kawuono", en: "Later today", note: "" },
+        { luo: "Jogi dhi nade?", en: "How is your family?", note: "Reply: Gin maber — they are well." },
+        { luo: "Ang'o marach?", en: "What is wrong?", note: "" },
+        { luo: "Iwacho nade?", en: "What do you mean?", note: "" },
+        { luo: "Magi ang'o?", en: "What is this?", note: "" },
+        { luo: "Kor yamo chal nade kuno?", en: "How is the weather there?", note: "" },
+        { luo: "Koyo ng'ich ma", en: "It is really cold", note: "Ng'ich = cold/chill." },
+        { luo: "Be ne idhi kanisa?", en: "Have you gone to church?", note: "Kanisa = church (from Swahili)." },
+        { luo: "Be iwinja?", en: "Are you listening?", note: "Reply: Eeh, awinji — yes, I hear you." },
+        { luo: "Be isewinjo?", en: "Have you heard?", note: "" },
+        { luo: "Anyalo dhi dala?", en: "Can I go home?", note: "" },
+        { luo: "Anyalo penjo gimoro?", en: "Can I ask something?", note: "Reply: Eeh, penji — yes, ask." },
+        { luo: "Gik moko dhi nade?", en: "How is everything?", note: "" },
+        { luo: "Wan maber, watemo", en: "We are managing well", note: "" }
+      ]
+    },
+    {
+      id: "expressions",
+      name: "Expressions",
+      luo: "Weche mawuototieko",
+      blurb: "Blessings, courtesies and the small everyday lines that carry warmth and good manners in Luo speech.",
+      entries: [
+        { luo: "Ero kamano", en: "Thank you", note: "Also spelled Erokamano." },
+        { luo: "Ago mos", en: "I am sorry", note: "" },
+        { luo: "Aruaki", en: "You are welcome / I welcome you", note: "Aruaki dala — welcome home." },
+        { luo: "Nyasaye oguedhi", en: "God bless you", note: "Nyasaye = God." },
+        { luo: "Nyasaye oriti", en: "May God protect you", note: "" },
+        { luo: "Akwayi, konya", en: "Please help me", note: "Akwayi = I beg/ask you." },
+        { luo: "An akia", en: "I don't know", note: "" },
+        { luo: "Bi kae!", en: "Come here!", note: "" },
+        { luo: "Winj ka in dala", en: "Feel at home", note: "Lit. 'feel as if you are home'." },
+        { luo: "Bed gi gueth", en: "Be blessed", note: "Gueth = blessing." },
+        { luo: "Ng'uon na", en: "Excuse me / forgive me", note: "" },
+        { luo: "Ber a bera", en: "It is okay", note: "" },
+        { luo: "Ok adwa", en: "I don't want", note: "" },
+        { luo: "Hera en gima ber", en: "Love is a beautiful thing", note: "Hera = love." },
+        { luo: "We atem", en: "Let me try", note: "" },
+        { luo: "Ne achopo maber", en: "I reached home safely", note: "" },
+        { luo: "Ok awinjo", en: "I don't understand", note: "Lit. 'I don't hear'." },
+        { luo: "Wamor neni", en: "We are happy to see you", note: "" },
+        { luo: "Nind gi kue", en: "Rest in peace", note: "Kue = peace." },
+        { luo: "Aonge pesa", en: "I don't have money", note: "Pesa = money." },
+        { luo: "Asetieko", en: "I am done", note: "" },
+        { luo: "Mor e iga manyien", en: "Happy new year", note: "Lit. 'joy in the new year'." },
+        { luo: "Mor kuom odiechieng' nyuol mari", en: "Happy birthday", note: "Lit. 'joy on your birth day'." },
+        { luo: "Onge nuksi", en: "No problem", note: "" },
+        { luo: "Wadhi!", en: "Let's go!", note: "" },
+        { luo: "Pok aneni ndalo mathoth", en: "I haven't seen you in ages", note: "" }
+      ]
+    },
+    {
+      id: "directions",
+      name: "Place & Direction",
+      luo: "Siemo",
+      blurb: "Asking and answering where — where you are, where you've been, where you live.",
+      entries: [
+        { luo: "In kure?", en: "Where are you?", note: "Reply with 'An ka …' — I'm at …'s place." },
+        { luo: "Ne in kure?", en: "Where were you?", note: "" },
+        { luo: "Ne an dala", en: "I was at home", note: "" },
+        { luo: "Ne idhi kure?", en: "Where did you go?", note: "" },
+        { luo: "Idak kure?", en: "Where do you live?", note: "Reply: Adak e … — I live in …" },
+        { luo: "An adhi e duka", en: "I am going to the shop", note: "Duka = shop (from Swahili)." },
+        { luo: "Adhi dala", en: "I am going home", note: "" }
+      ]
+    },
+    {
+      id: "love",
+      name: "Words of Love",
+      luo: "Dho hera",
+      blurb: "Terms of affection — the language of courtship and closeness. (For our family repository, the gentler end of the list.)",
+      entries: [
+        { luo: "Aheri", en: "I love you / I like you", note: "Reply: Aheri ahinya — I love you very much." },
+        { luo: "Agombi", en: "I miss you", note: "Agombi ahinya — I miss you so much." },
+        { luo: "Aheri gi chunya te", en: "I love you with all my heart", note: "Chuny = heart." },
+        { luo: "An bende aheri", en: "I love you too", note: "" },
+        { luo: "Ijaber", en: "You are beautiful", note: "From ber, 'good/beautiful'." },
+        { luo: "Jaherana", en: "my love / my beloved", note: "" },
+        { luo: "Adwa neni", en: "I want to see you", note: "" },
+        { luo: "Wanere kiny", en: "See you tomorrow", note: "" },
+        { luo: "In mara", en: "You are mine", note: "" },
+        { luo: "Amor neni kendo", en: "Great to see you again", note: "" }
+      ]
+    }
+  ],
+
+  // ── CULTURE / HISTORY NOTES ─────────────────────────────────
+  culture: [
+    {
+      title: "Who are the Luo?",
+      body: "The Luo (Joluo) are a River-Lake Nilotic people living around Lake Victoria (Nam Lolwe) in western Kenya, with related communities in Tanzania, Uganda and South Sudan. The linguistic root is Nilotic. Oral history traces a migration from the southern Sudan region in the early medieval period, down the Nile, settling around the lake — historically a region known as Kavirondo. Fishing, cattle and farming shaped daily life, and that world lives inside the vocabulary."
+    },
+    {
+      title: "How the Luo name children",
+      body: "Names encode the circumstances of birth — time, weather, event, place. Men's names begin with O-, women's with A-. Born in the morning: Omondi / Amondi. As the sun rises: Onyango / Anyango. In the evening: Odhiambo / Adhiambo. At night: Otieno / Atieno. When it's raining: Okoth / Akoth. When the sun shines: Ochieng' / Achieng'. Twins: first Opiyo / Apiyo, second Odongo / Adongo. Children are also named after relatives, which is why a name's usual gender prefix is sometimes 'broken' — a continuity of memory across generations."
+    },
+    {
+      title: "Noun classes & plurals",
+      body: "Dholuo has no articles (a/the) and few written accent marks, so a learner has to know words by ear. Nouns form plurals by class, and the change can be small or total. Examples: Tol → Tonde (ropes), Wach → Weche (matters), Dhako → Mon (women), Dichuo → Chuo (men), Ot → Udi (houses), Dala → Mier (homes). Tone matters too: Dhok with a short sound means 'mouth'; Dhók with a long sound means 'cows'."
+    },
+    {
+      title: "Why spellings vary",
+      body: "You'll notice the same word written more than one way — Oyawore or Oyawre, ahinya or ainya, skul or sikul. Dholuo has two main dialects (Alego/Ugenya in the north, South Nyanza in the south) and no single agreed spelling standard, so written forms differ by region and by how phonetically a writer chooses to spell. None is 'wrong'. This repository leans on the more formal book spellings where they exist and notes the colloquial variants. The sounds q, v, x and z don't occur in Dholuo at all."
+    },
+    {
+      title: "Proverbs — Ngeche",
+      body: "Proverbs (ngeche) carry Luo wisdom and make the language richer. A well-known one: Jarikini jamuod nyoyo gi kuoyo — 'Hurry-hurry has no blessing' (haste mixes the beans with sand). Another: Japenj wich ema ting'o wich — 'Whoever asks for the head must be ready to carry it.' Learning a few proverbs is the fastest way to sound like a speaker rather than a textbook."
+    }
+  ],
+
+  // ── HOW SENTENCES WORK ──────────────────────────────────────
+  grammar: [
+    {
+      title: "The verb carries everything",
+      body: "Dholuo's biggest surprise for an English speaker: the subject and the object both attach directly to the verb. Where English uses three separate words — 'I love you' — Dholuo fuses them into one: Aheri. The a- at the front is 'I', her is the verb 'love', and the -i at the end is 'you'. So the word order is Subject + Verb + Object, but subject and object are prefixes and suffixes, not standalone words.",
+      examples: [
+        { luo: "A-her-i", en: "I love you", note: "a- = I, her = love, -i = you" },
+        { luo: "O-her-a", en: "he/she loves me", note: "o- = he/she, -a = me" },
+        { luo: "Wa-her-o-gi", en: "we love them", note: "wa- = we, -gi = them" },
+        { luo: "Gi-nego-gi", en: "they kill them", note: "gi- = they, -gi = them" }
+      ]
+    },
+    {
+      title: "The subject prefixes",
+      body: "Every verb starts with one letter (or two) that tells you who is doing the action. Learn these six and you can conjugate almost any verb.",
+      examples: [
+        { luo: "A-", en: "I", note: "Adhi — I go" },
+        { luo: "I-", en: "you (one person)", note: "Idhi — you go" },
+        { luo: "O-", en: "he / she / it", note: "Odhi — he/she goes" },
+        { luo: "Wa-", en: "we", note: "Wadhi — we go" },
+        { luo: "U-", en: "you (many)", note: "Udhi — you (pl) go" },
+        { luo: "Gi-", en: "they", note: "Gidhi — they go" }
+      ]
+    },
+    {
+      title: "To be, to have, to be somewhere",
+      body: "Three everyday building blocks. 'To be' is the pronoun + e (An e ker — I am the president). 'To have' is the pronoun + gi (An gi guok — I have a dog). 'To be in a place' uses ka for 'here' (An ka — I am here).",
+      examples: [
+        { luo: "An e japuonj", en: "I am the teacher", note: "pronoun + e + noun" },
+        { luo: "Wan Jo Luo", en: "We are Luos", note: "" },
+        { luo: "An gi kom", en: "I have a chair", note: "pronoun + gi + thing" },
+        { luo: "Gin gi lowo", en: "They have land", note: "" },
+        { luo: "En ka", en: "He/she is here", note: "" }
+      ]
+    },
+    {
+      title: "Telling time: past, future, perfect, must",
+      body: "Tense in Dholuo is marked by a small particle placed before the verb, while the verb itself barely changes. Nene (often shortened to ne) = past. Biro = future ('will'). -se- inside the verb = 'have done' (perfect). Nyaka = 'must'.",
+      examples: [
+        { luo: "Adhi", en: "I go / I am going", note: "present — no particle" },
+        { luo: "Nene adhi Kisumo", en: "I went to Kisumu", note: "Nene = past marker" },
+        { luo: "Abiro dhi", en: "I will go", note: "Biro = future marker" },
+        { luo: "Asedhi", en: "I have gone", note: "-se- = perfect" },
+        { luo: "Nyaka adhi", en: "I must go", note: "Nyaka = must / obligation" }
+      ]
+    },
+    {
+      title: "Habit: add -ga",
+      body: "To say something happens habitually — a routine, a custom — the syllable ga is added to the verb. It turns a one-time action into 'usually does'.",
+      examples: [
+        { luo: "Nyathi nindo-ga bang' chiemo", en: "A child sleeps after eating", note: "habitual -ga" },
+        { luo: "Nene asomoga Dholuo", en: "I used to study Dholuo", note: "past + habitual" }
+      ]
+    }
+  ],
+
+  // ── SENTENCE BUILDER (pick one from each column) ────────────
+  // The builder shows that S + V + O fuses into a single conjugated word.
+  // Each combination maps to a correct fused form via the 'forms' table.
+  builder: {
+    intro: "Pick a doer, an action, and who it's done to. Watch how Dholuo fuses all three into one word — that's the heart of the language.",
+    subjects: [
+      { key: "a",  label: "I",          prefix: "A" },
+      { key: "i",  label: "You",        prefix: "I" },
+      { key: "o",  label: "He / She",   prefix: "O" },
+      { key: "wa", label: "We",         prefix: "Wa" },
+      { key: "gi", label: "They",       prefix: "Gi" }
+    ],
+    verbs: [
+      { key: "her",  label: "love",  stem: "her" },
+      { key: "nego", label: "kill",  stem: "nego" },
+      { key: "puonj",label: "teach", stem: "puonj" },
+      { key: "neno", label: "see",   stem: "nen" }
+    ],
+    objects: [
+      { key: "a",  label: "me",    suffix: "a" },
+      { key: "i",  label: "you",   suffix: "i" },
+      { key: "e",  label: "him/her", suffix: "e" },
+      { key: "wa", label: "us",    suffix: "wa" },
+      { key: "gi", label: "them",  suffix: "gi" }
+    ],
+    // connector vowel 'o' inserted for some plural subjects before object suffix
+    note: "Audio aside: real Luo adds tone and small vowel shifts the page can't show. Treat the built word as the written pattern, and confirm the exact sound with a speaker."
+  },
+
+  // ── DAILY TRIALS (fill in the missing word) ─────────────────
+  trials: [
+    { sentence: "Oyawore, ___ nadi?", answer: "idhi", options: ["idhi","adhi","odhi"], en: "Good morning, how are you?", hint: "'You' starts with i-." },
+    { sentence: "Adhi ___ — I am going to the lake.", answer: "e nam", options: ["e nam","e dala","e skul"], en: "I am going to the lake.", hint: "nam = lake." },
+    { sentence: "___ adhi — I will go.", answer: "Abiro", options: ["Abiro","Nene","Nyaka"], en: "I will go.", hint: "The future marker means 'will'." },
+    { sentence: "Nyinga ___ — My name is Akinyi.", answer: "Akinyi", options: ["Akinyi","ng'a","maber"], en: "My name is Akinyi.", hint: "Fill in a name." },
+    { sentence: "An gi ___ — I have a dog.", answer: "guok", options: ["guok","kom","pi"], en: "I have a dog.", hint: "guok = dog." },
+    { sentence: "Erokamano ___ — Thank you very much.", answer: "ahinya", options: ["ahinya","maber","onge"], en: "Thank you very much.", hint: "This word means 'very'." },
+    { sentence: "Nene ___ Kisumo — I went to Kisumu.", answer: "adhi", options: ["adhi","abiro","asedhi"], en: "I went to Kisumu.", hint: "Past tense, the doer is 'I'." },
+    { sentence: "___ idhi kanye? — Where are you going?", answer: "To", options: ["To","En","Gin"], en: "Where are you going?", hint: "A small opener word." },
+    { sentence: "Kawuono en ___ — Today is Monday.", answer: "wuok tich", options: ["wuok tich","tich ariyo","kiny"], en: "Today is Monday.", hint: "Literally 'start of work'." },
+    { sentence: "Nyaka ___ — You must eat.", answer: "ichiem", options: ["ichiem","achiem","gichiem"], en: "You must eat.", hint: "The doer is 'you'." },
+    { sentence: "___ maber — I am well.", answer: "Adhi", options: ["Adhi","Idhi","Odhi"], en: "I am well.", hint: "The doer is 'I'." },
+    { sentence: "Wan ___ Luo — We are Luos.", answer: "Jo", options: ["Jo","Ja","Nya"], en: "We are Luos.", hint: "Plural 'people of'." }
+  ],
+
+  // ── AUDIO ───────────────────────────────────────────────────
+  // Clips are matched by a stable id: "<categoryId>-<index>" (e.g. greetings-3),
+  // expected at audio/<id>.mp3 (or .m4a). Slots stay dormant until files exist.
+  audio: {
+    folder: "audio",
+    formats: ["mp3", "m4a"],
+    note: "No recordings are attached yet. The slots below will play automatically once clips are dropped into the audio folder."
+  },
+
+  // ── RECORDING PRIORITY: the "generative core" ───────────────
+  // These few recordings teach the SYSTEM of the language, so a learner can
+  // generalise to the hundreds of words that were never individually recorded.
+  // Linguist's logic: record the contrasts and the patterns, not every word.
+  recordingCore: [
+    {
+      group: "Tone — the pairs that change meaning",
+      why: "Dholuo is tonal. The same letters at a different pitch are a different word. These MUST be heard; no text can teach them. Read each pair slowly, one after the other.",
+      items: [
+        { luo: "dhok / dhók", say: "First short and low: 'dhok' (mouth). Then long and high: 'dhók' (cows)." },
+        { luo: "dhi (short) / dhi (long)", say: "Short 'dhi' (to go), then the drawn-out form." },
+        { luo: "kech (short) / kech (long)", say: "Hunger, then the longer vowel." }
+      ]
+    },
+    {
+      group: "The six subject prefixes",
+      why: "Every Dholuo verb begins with the doer. Hear all six once on the same verb (dhi, to go) and a learner can read any conjugated verb aloud.",
+      items: [
+        { luo: "Adhi", say: "I go" },
+        { luo: "Idhi", say: "you go" },
+        { luo: "Odhi", say: "he / she goes" },
+        { luo: "Wadhi", say: "we go" },
+        { luo: "Udhi", say: "you (many) go" },
+        { luo: "Gidhi", say: "they go" }
+      ]
+    },
+    {
+      group: "The tricky consonants",
+      why: "These sounds don't exist in English. Hearing them in a real word fixes them better than any description. Note dh and th are 'soft' dental sounds, ng' is one sound (like the end of 'sing'), ny is like the start of 'new'.",
+      items: [
+        { luo: "dhako", say: "woman — the soft 'dh' at the start" },
+        { luo: "thuolo", say: "time — the soft 'th'" },
+        { luo: "ng'ato", say: "a person — 'ng'' is a single sound" },
+        { luo: "nyathi", say: "child — the 'ny' sound" },
+        { luo: "ramogi", say: "rolled 'r'" }
+      ]
+    },
+    {
+      group: "The five vowels, pure",
+      why: "Dholuo vowels are clean and consistent, unlike English. One clear example of each anchors the whole sound system.",
+      items: [
+        { luo: "a — baba", say: "as in 'father'" },
+        { luo: "e — tedo", say: "as in 'bed'" },
+        { luo: "i — pi", say: "as in 'see'" },
+        { luo: "o — oro", say: "as in 'or'" },
+        { luo: "u — buk", say: "as in 'boot'" }
+      ]
+    },
+    {
+      group: "Greetings by time of day",
+      why: "The most-used phrases, and the ones where rhythm and warmth matter most. Worth recording naturally, as you'd really say them.",
+      items: [
+        { luo: "Oyawore", say: "good morning" },
+        { luo: "Misawa", say: "midday hello" },
+        { luo: "Oyimore", say: "good evening" },
+        { luo: "Oriti", say: "goodbye" },
+        { luo: "Erokamano", say: "thank you" }
+      ]
+    }
+  ]
+};
+
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+
+/* ---- audio (dormant until clips exist) ----
+   Each clip is looked for at audio/<id>.<ext>. If no file is found,
+   the play button quietly disappears, so the page works fine with
+   zero recordings and lights up automatically once files are added. */
+const AUD=DATA.audio;
+const audioCache={};
+function tryLoad(id){
+  return new Promise(resolve=>{
+    if(audioCache[id]!==undefined)return resolve(audioCache[id]);
+    let fmtIdx=0;
+    const a=new Audio();
+    a.preload='metadata';
+    // Swallow the expected 'file not found' noise while probing for clips.
+    const next=()=>{
+      if(fmtIdx>=AUD.formats.length){audioCache[id]=null;return resolve(null);}
+      a.src=`${AUD.folder}/${id}.${AUD.formats[fmtIdx++]}`;
+      a.load&&a.load();
+    };
+    a.onloadedmetadata=()=>{audioCache[id]=a;resolve(a);};
+    a.addEventListener('error',e=>{e.stopImmediatePropagation&&e.stopImmediatePropagation();next();},true);
+    next();
+  });
+}
+function wireAudio(){
+  $$('.aud').forEach(btn=>{
+    const id=btn.dataset.aud;
+    tryLoad(id).then(a=>{
+      if(!a){btn.style.display='none';return;}   // no recording yet → hide quietly
+      btn.classList.add('ready');
+      btn.onclick=()=>{a.currentTime=0;a.play();};
+    });
+  });
+}
+
+/* ---- stats ---- */
+const totalWords=DATA.categories.reduce((n,c)=>n+c.entries.length,0);
+$('#stats').innerHTML=`
+  <div class="stat"><div class="n">${totalWords}</div><div class="l">Words & phrases</div></div>
+  <div class="stat"><div class="n">${DATA.categories.length}</div><div class="l">Topics</div></div>
+  <div class="stat"><div class="n">${DATA.culture.length}</div><div class="l">Culture notes</div></div>`;
+
+/* ---- tab switching ---- */
+$$('.tab').forEach(t=>t.onclick=()=>{
+  $$('.tab').forEach(x=>x.classList.remove('active'));
+  $$('.view').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  $('#'+t.dataset.view).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ================= BROWSE ================= */
+const browseBody=$('#browse-body');
+function entryRow(e, audioId){
+  return `<div class="entry">
+    <span class="lu">${e.luo}</span>
+    <span class="en">${e.en}</span>
+    ${audioId?`<button class="aud" data-aud="${audioId}" title="Play recording" aria-label="Play recording">♪</button>`:''}
+    ${e.note?`<span class="nt">${e.note}</span>`:''}
+  </div>`;
+}
+function renderCategoryGrid(){
+  browseBody.innerHTML=`<div class="cat-grid">${DATA.categories.map(c=>`
+    <div class="cat-card" data-cat="${c.id}">
+      <h3>${c.name}</h3>
+      <div class="lu">${c.luo}</div>
+      <div class="ct">${c.entries.length} entries →</div>
+    </div>`).join('')}</div>`;
+  $$('.cat-card').forEach(card=>card.onclick=()=>renderCategory(card.dataset.cat));
+}
+function renderCategory(id){
+  const c=DATA.categories.find(x=>x.id===id);
+  browseBody.innerHTML=`
+    <button class="back" id="back">← All topics</button>
+    <div class="sec-head"><h2>${c.name} <span class="lu">— ${c.luo}</span></h2><p>${c.blurb}</p></div>
+    ${c.entries.map((e,i)=>entryRow(e,`${c.id}-${i}`)).join('')}`;
+  $('#back').onclick=renderCategoryGrid;
+  wireAudio();
+}
+$('#search').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  if(!q){renderCategoryGrid();return;}
+  const hits=[];
+  DATA.categories.forEach(c=>c.entries.forEach((en,i)=>{
+    if(en.luo.toLowerCase().includes(q)||en.en.toLowerCase().includes(q)||(en.note||'').toLowerCase().includes(q))
+      hits.push({en,id:`${c.id}-${i}`});
+  }));
+  browseBody.innerHTML=hits.length
+    ? `<div class="sec-head"><h2 style="font-size:1.3rem">${hits.length} result${hits.length>1?'s':''}</h2></div>`+hits.map(h=>entryRow(h.en,h.id)).join('')
+    : `<p class="empty">No matches for “${q}”. Try another spelling — Dholuo has many.</p>`;
+  wireAudio();
+});
+renderCategoryGrid();
+
+/* ================= FLASHCARDS ================= */
+let fcCat=DATA.categories[0].id, fcDeck=[], fcIdx=0, fcFlipped=false, fcDir='luo';
+$('#fc-sets').innerHTML=DATA.categories.map((c,i)=>
+  `<button class="pill ${i===0?'on':''}" data-cat="${c.id}">${c.name}</button>`).join('');
+$$('#fc-sets .pill').forEach(p=>p.onclick=()=>{
+  $$('#fc-sets .pill').forEach(x=>x.classList.remove('on'));
+  p.classList.add('on'); fcCat=p.dataset.cat; buildDeck();
+});
+$('#dir-luo').onclick=()=>{fcDir='luo';$('#dir-luo').classList.add('on');$('#dir-en').classList.remove('on');showCard();};
+$('#dir-en').onclick=()=>{fcDir='en';$('#dir-en').classList.add('on');$('#dir-luo').classList.remove('on');showCard();};
+$('#shuffle').onclick=()=>{fcDeck.sort(()=>Math.random()-.5);fcIdx=0;showCard();};
+function buildDeck(){fcDeck=[...DATA.categories.find(c=>c.id===fcCat).entries];fcIdx=0;showCard();}
+function showCard(){
+  fcFlipped=false;
+  const e=fcDeck[fcIdx];
+  const frontIsLuo=fcDir==='luo';
+  $('#face-label').textContent=frontIsLuo?'Dholuo':'English';
+  $('#card-front').textContent=frontIsLuo?e.luo:e.en;
+  $('#card-sub').textContent='';
+  $('#counter').textContent=`${fcIdx+1} / ${fcDeck.length}`;
+}
+$('#card').onclick=()=>{
+  const e=fcDeck[fcIdx]; fcFlipped=!fcFlipped;
+  const frontIsLuo=fcDir==='luo';
+  if(fcFlipped){
+    $('#face-label').textContent=frontIsLuo?'English':'Dholuo';
+    $('#card-front').textContent=frontIsLuo?e.en:e.luo;
+    $('#card-sub').textContent=e.note||'';
+  }else{showCard();}
+};
+$('#next').onclick=()=>{fcIdx=(fcIdx+1)%fcDeck.length;showCard();};
+$('#prev').onclick=()=>{fcIdx=(fcIdx-1+fcDeck.length)%fcDeck.length;showCard();};
+buildDeck();
+
+/* ================= SENTENCES ================= */
+$('#grammar-body').innerHTML=DATA.grammar.map(g=>`
+  <div class="gram-card">
+    <h3>${g.title}</h3>
+    <div class="gbody">${g.body}</div>
+    ${g.examples.map(e=>`<div class="gex"><span class="gl">${e.luo}</span><span class="ge">${e.en}</span>${e.note?`<span class="gn">${e.note}</span>`:''}</div>`).join('')}
+  </div>`).join('');
+
+/* ---- builder ---- */
+const B=DATA.builder;
+let bSub=null,bVerb=null,bObj=null;
+$('#builder-intro').textContent=B.intro;
+$('#builder-note').textContent=B.note;
+function fuse(){
+  if(!bSub||!bVerb||!bObj)return null;
+  const s=B.subjects.find(x=>x.key===bSub);
+  const v=B.verbs.find(x=>x.key===bVerb);
+  const o=B.objects.find(x=>x.key===bObj);
+  // Plural object suffixes (wa, gi) take a linking 'o' after the stem,
+  // unless the stem already ends in a vowel (e.g. nego → negogi, not negoogi).
+  const stemEndsVowel=/[aeiou]$/i.test(v.stem);
+  const linker=((o.key==='wa'||o.key==='gi')&&!stemEndsVowel)?'o':'';
+  const word=s.prefix.toLowerCase().replace(/^(.)/,c=>c.toUpperCase())+v.stem+linker+o.suffix;
+  const en=`${s.label.toLowerCase()} ${v.label} ${o.label}`;
+  return {word,en,s,v,o,linker};
+}
+function bUpdate(){
+  const r=fuse();
+  if(!r){$('#bo-luo').textContent='—';$('#bo-en').textContent='Pick one from each column';$('#bo-break').textContent='';return;}
+  $('#bo-luo').textContent=r.word;
+  $('#bo-en').textContent=r.en.charAt(0).toUpperCase()+r.en.slice(1);
+  const parts=[`${r.s.prefix.toLowerCase()}- (${r.s.label.toLowerCase()})`,`${r.v.stem} (${r.v.label})`];
+  if(r.linker)parts.push(`-o- (link)`);
+  parts.push(`-${r.o.suffix} (${r.o.label})`);
+  $('#bo-break').textContent=parts.join('  +  ');
+}
+function bInit(){
+  $('#b-subjects').innerHTML=B.subjects.map(o=>`<button class="bopt" data-k="${o.key}">${o.label}</button>`).join('');
+  $('#b-verbs').innerHTML=B.verbs.map(o=>`<button class="bopt" data-k="${o.key}">${o.label}</button>`).join('');
+  $('#b-objects').innerHTML=B.objects.map(o=>`<button class="bopt" data-k="${o.key}">${o.label}</button>`).join('');
+  $$('#b-subjects .bopt').forEach(b=>b.onclick=()=>{bSub=b.dataset.k;markSel('#b-subjects',b);bUpdate();});
+  $$('#b-verbs .bopt').forEach(b=>b.onclick=()=>{bVerb=b.dataset.k;markSel('#b-verbs',b);bUpdate();});
+  $$('#b-objects .bopt').forEach(b=>b.onclick=()=>{bObj=b.dataset.k;markSel('#b-objects',b);bUpdate();});
+}
+function markSel(col,btn){$$(`${col} .bopt`).forEach(x=>x.classList.remove('sel'));btn.classList.add('sel');}
+bInit();
+
+/* ================= DAILY TRIAL ================= */
+// Day index so the word + trial rotate daily and are stable through the day.
+const dayNum=Math.floor(Date.now()/86400000);
+const allWords=DATA.categories.flatMap(c=>c.entries);
+const wotd=allWords[dayNum%allWords.length];
+$('#wotd').innerHTML=`
+  <div class="wlabel">Word of the day</div>
+  <div class="wluo">${wotd.luo}</div>
+  <div class="wen">${wotd.en}</div>
+  ${wotd.note?`<div class="wnote">${wotd.note}</div>`:''}`;
+
+let tIdx=dayNum%DATA.trials.length, tDone=false;
+function renderTrial(){
+  tDone=false;
+  const t=DATA.trials[tIdx];
+  $('#trial-sentence').innerHTML=`${t.sentence.replace('___','<u>?</u>')}<div class="trial-en">${t.en}</div>`;
+  const opts=[...t.options].sort(()=>Math.random()-.5);
+  $('#trial-opts').innerHTML=opts.map(o=>`<button class="topt" data-o="${o}">${o}</button>`).join('');
+  $('#trial-feedback').textContent='';$('#trial-feedback').className='trial-feedback';
+  $('#trial-counter').textContent=`${tIdx+1} / ${DATA.trials.length}`;
+  $$('#trial-opts .topt').forEach(b=>b.onclick=()=>{
+    if(tDone)return; tDone=true;
+    const correct=b.dataset.o===t.answer;
+    b.classList.add(correct?'right':'wrong');
+    if(!correct){$$('#trial-opts .topt').forEach(x=>{if(x.dataset.o===t.answer)x.classList.add('right');});}
+    $$('#trial-opts .topt').forEach(x=>x.disabled=true);
+    const fb=$('#trial-feedback');
+    fb.textContent=correct?'Kare! (Correct)':`Not quite — it's "${t.answer}"`;
+    fb.className='trial-feedback '+(correct?'ok':'no');
+  });
+}
+$('#trial-next').onclick=()=>{tIdx=(tIdx+1)%DATA.trials.length;renderTrial();};
+$('#trial-hint').onclick=()=>{const t=DATA.trials[tIdx];const fb=$('#trial-feedback');fb.textContent='Hint: '+t.hint;fb.className='trial-feedback';};
+renderTrial();
+
+/* ================= RECORDING SCRIPT ================= */
+(function(){
+  let html='';
+  // Priority "generative core" first
+  html+=`<div class="rec-group rec-core">`;
+  html+=`<h3>Priority — the sound system <span class="rec-band">record these first</span></h3>`;
+  html+=`<p class="why">These ${DATA.recordingCore.reduce((n,g)=>n+g.items.length,0)} recordings teach tone, the verb prefixes, the hard consonants and the vowels. They unlock the entire repository — far more valuable than recording every word.</p>`;
+  let pn=1;
+  DATA.recordingCore.forEach(g=>{
+    html+=`<div style="margin:16px 0 6px"><strong style="font-family:Fraunces,serif;color:var(--lake)">${g.group}</strong><div class="why" style="margin:2px 0 8px">${g.why}</div></div>`;
+    g.items.forEach(it=>{
+      html+=`<div class="rec-row"><span class="rec-num">P${pn++}</span><span class="rec-luo">${it.luo}</span><span class="rec-say">${it.say}</span></div>`;
+    });
+  });
+  html+=`</div>`;
+  // Full vocabulary by category
+  html+=`<div class="rec-group"><h3>Full word list</h3><p class="why">Everything in the repository, by topic. The grey code is the filename to save each clip under.</p></div>`;
+  DATA.categories.forEach(c=>{
+    html+=`<div class="rec-group"><h3 style="font-size:1.15rem">${c.name} — ${c.luo}</h3>`;
+    c.entries.forEach((e,i)=>{
+      html+=`<div class="rec-row"><span class="rec-num" style="font-size:.74rem;color:var(--ink-soft)">${c.id}-${i}</span><span class="rec-luo">${e.luo}</span><span class="rec-say">${e.en}</span></div>`;
+    });
+    html+=`</div>`;
+  });
+  $('#recording-body').innerHTML=html;
+})();
+$('#rec-print').onclick=()=>{
+  const sec=$('#recording');
+  sec.classList.add('print-on');
+  window.print();
+  setTimeout(()=>sec.classList.remove('print-on'),500);
+};
+
+/* ================= CULTURE ================= */
+$('#culture-body').innerHTML=DATA.culture.map(n=>
+  `<div class="culture-note"><h3>${n.title}</h3><p>${n.body.replace(/—/g,'—')}</p></div>`).join('');
+</script>
+</body>
+</html>
